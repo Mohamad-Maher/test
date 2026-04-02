@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Hospital Login</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2b6cb0" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    :root{
+      --bg:#eef3f8;
+      --card:#ffffff;
+      --text:#0f1720;
+      --muted:#6b7280;
+      --primary:#2b6cb0;
+      --primary-dark:#1d4f85;
+      --right:#dff3f7;
+      --input:#ffffff;
+      --border:#dbe5ef;
+    }
+
+    body.dark{
+      --bg:#0f1720;
+      --card:#1b2530;
+      --text:#ffffff;
+      --muted:#b8c3cf;
+      --primary:#4da6ff;
+      --primary-dark:#2f7dd1;
+      --right:#16202b;
+      --input:#25303b;
+      --border:#3d4b58;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      transition:.3s;
+    }
+
+    .page{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:flex-end;
+      padding:14px 14px 0;
+    }
+
+    .mode{
+      border:none;
+      background:var(--primary);
+      color:white;
+      padding:8px 14px;
+      border-radius:10px;
+      font-size:14px;
+    }
+
+    .content{
+      flex:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+    }
+
+    .wrapper{
+      width:100%;
+      max-width:430px;
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:24px;
+      box-shadow:0 10px 30px rgba(0,0,0,.08);
+      overflow:hidden;
+    }
+
+    .hero{
+      background:var(--right);
+      text-align:center;
+      padding:26px 20px 18px;
+    }
+
+    .hero img{
+      width:110px;
+      max-width:100%;
+    }
+
+    .form-box{
+      padding:24px 20px 26px;
+    }
+
+    .title{
+      font-size:30px;
+      font-weight:700;
+      color:var(--primary);
+      line-height:1.1;
+      margin-bottom:6px;
+    }
+
+    .sub{
+      color:var(--muted);
+      font-size:15px;
+      margin-bottom:22px;
+    }
+
+    .form-control{
+      height:48px;
+      border-radius:12px;
+      background:var(--input);
+      color:var(--text);
+      border:1px solid var(--border);
+    }
+
+    .form-control::placeholder{
+      color:var(--muted);
+    }
+
+    .form-control:focus{
+      box-shadow:none;
+      border-color:var(--primary);
+      background:var(--input);
+      color:var(--text);
+    }
+
+    .btn-login{
+      background:var(--primary);
+      color:white;
+      width:100%;
+      height:48px;
+      border:none;
+      border-radius:12px;
+      font-weight:600;
+    }
+
+    .btn-login:hover{
+      background:var(--primary-dark);
+      color:white;
+    }
+
+    .hint{
+      margin-top:14px;
+      color:var(--muted);
+      font-size:13px;
+      text-align:center;
+    }
+
+    @media (min-width: 768px){
+      .wrapper{
+        max-width:900px;
+        display:grid;
+        grid-template-columns:1fr 1fr;
+      }
+
+      .hero{
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        padding:30px;
+      }
+
+      .hero img{
+        width:220px;
+      }
+
+      .form-box{
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        padding:40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <button class="mode" onclick="toggleMode()">Mode</button>
+    </div>
+
+    <div class="content">
+      <div class="wrapper">
+        <div class="hero">
+          <img src="https://cdn-icons-png.flaticon.com/512/2966/2966481.png" alt="Hospital Icon" />
+        </div>
+
+        <div class="form-box">
+          <div class="title">Hospital</div>
+          <div class="sub">Management System</div>
+
+          <input id="email" class="form-control mb-3" placeholder="Email" />
+          <input id="pass" type="password" class="form-control mb-3" placeholder="Password" />
+          <button onclick="login()" class="btn btn-login">Login</button>
+
+          <div class="hint">Demo login: admin@mail.com / 1234</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+ function login() {
+  let name = document.getElementById("name").value;
+  let password = document.getElementById("pass").value;
+
+  fetch("http://127.0.0.1:8000/login", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      name: name,
+      password: password
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.message === "login successful") {
+      localStorage.setItem("user", JSON.stringify(data.user));
+      location = "dashboard.html";
+    } else {
+      alert(data.message);
+    }
+  })
+  .catch(() => {
+    alert("Failed to connect to API");
+  });
+}
+  </script>
+</body>
+</html>
